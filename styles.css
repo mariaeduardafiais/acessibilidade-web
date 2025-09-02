@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@400;700&display=swap');
+
+:root {
+    --fundo: #121212;
+    --texto: #e4e4e4;
+    --vermelho: #b22222;
+    --contraste-fundo: #121212;
+    --contraste-texto: #ffdd35;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  background: var(--fundo) url('img/fundo.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--texto);
+  line-height: 1.6;
+  position: relative;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6); /* camada preta escura */
+  z-index: -1; /* fica atrás do conteúdo */
+}
+
+/* Cabeçalho e rodapé */
+header, footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--vermelho);
+    color: #fff;
+    border-top: 3px solid #fff;
+    border-bottom: 3px solid #fff;
+}
+
+h1, h2 {
+    font-family: 'Poppins', sans-serif; /* Fonte sem serifa */
+}
+
+/* Conteúdo principal */
+main {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
+/* Pôster */
+.poster {
+    max-width: 250px;   /* tamanho reduzido */
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.8);
+    margin-top: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto; /* centralizado */
+}
+
+/* Listas */
+ul {
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+/* Botão de acessibilidade */
+#accessibility-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #0056d2;
+    color: #fff;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+#accessibility-menu {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: #1e1e1e;
+    color: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    width: 200px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease;
+    z-index: 999;
+}
+
+#accessibility-menu.hidden {
+    transform: translateX(300px);
+}
+
+#accessibility-menu h2 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+#accessibility-menu button {
+    display: block;
+    margin: 8px 0;
+    width: 100%;
+    padding: 10px;
+    background: #0056d2;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Alto contraste */
+body.high-contrast {
+    background: var(--contraste-fundo) !important;
+    color: var(--contraste-texto) !important;
+}
+
+body.high-contrast header,
+body.high-contrast footer {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+body.high-contrast #accessibility-menu {
+    background: #000 !important;
+    color: #fff !important;
+}
+
+/* ----------- ANIMAÇÃO fade-in ----------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+main, header h1, section h2, section p, section ul, .poster {
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+header h1 { animation-delay: 0.2s; }
+.poster { animation-delay: 0.4s; }
+main { animation-delay: 0.5s; }
+section h2 { animation-delay: 0.6s; }
+section p, section ul { animation-delay: 0.8s; }
